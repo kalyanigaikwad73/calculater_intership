@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        .calculator-body {
+            height: 300px;
+            width: 250px;
+            background-color: #3d3d5c;
+            margin: 20px auto;
+            border-radius: 10px;
+            padding: 20px;
+            padding-top: 40px;
+        }
+        
+        .screen {
+            background-color: #ffffff;
+            text-align: right;
+            width: 220px;
+            display: block;
+            margin: 0 auto;
+            font-size: 25px;
+            padding: 5px 10px;
+            margin-bottom: 20px;
+        }
+        
+        .button-container {
+            height: 200px;
+            display: flex;
+            width: 250px;
+            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn {
+            width: 50px;
+            text-align: center;
+            padding: 2px 0;
+            font-size: 20px;
+            margin: 3px;
+            border: 0.5px solid black;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            box-shadow: 0 0 5px 0 #ffffff;
+            transition: 0.5s;
+        }
+        
+        .btn-equals {
+            background-color: chocolate;
+            height: 70px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator-body">
+        <input type="text" value="" class="screen" id="a" />
+
+        <div class="button-container">
+            <button class="btn" onclick="clr()">AC</button>
+            <button class="btn" onclick="pick(7)">7</button>
+            <button class="btn" onclick="pick(4)">4</button>
+            <button class="btn" onclick="pick(1)">1</button>
+            <button class="btn" onclick="pick(0)">0</button>
+
+            <button class="btn" onclick="deleteLast()">Del</button>
+            <button class="btn" onclick="pick(8)">8</button>
+            <button class="btn" onclick="pick(5)">5</button>
+            <button class="btn" onclick="pick(2)">2</button>
+            <button class="btn" onclick="pick('.')">.</button>
+
+            <button class="btn" onclick="pick('/')">/</button>
+            <button class="btn" onclick="pick(9)">9</button>
+            <button class="btn" onclick="pick(6)">6</button>
+            <button class="btn" onclick="pick(3)">3</button>
+            <button class="btn" onclick="percent('%')">%</button>
+
+            <button class="btn" onclick="pick('*')">X</button>
+            <button class="btn" onclick="pick('-')">-</button>
+            <button class="btn" onclick="pick('+')">+</button>
+            <button class="btn btn-equals" onclick="solve()">=</button>
+
+        </div>
+</body>
+<script>
+    function pick(val) {
+        document.getElementById("a").value += val;
+
+    }
+
+    function clr() {
+        document.getElementById("a").value = " ";
+
+    }
+
+    function solve() {
+        var x = document.getElementById("a").value;
+        var y = eval(x);
+        document.getElementById("a").value = y;
+
+    }
+
+    function deleteLast() {
+        let display = document.getElementById("display");
+        display.value = display.value.slice(0, -1);
+    }
+</script>
+
+</html>
