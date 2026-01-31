@@ -90,29 +90,30 @@
             <button class="btn btn-equals" onclick="solve()">=</button>
 
         </div>
+
+        <script>
+            function pick(val) {
+                document.getElementById("a").value += val;
+
+            }
+
+            function clr() {
+                document.getElementById("a").value = " ";
+
+            }
+
+            function solve() {
+                var x = document.getElementById("a").value;
+                var y = eval(x);
+                document.getElementById("a").value = y;
+
+            }
+
+            function deleteLast() {
+                let display = document.getElementById("display");
+                display.value = display.value.slice(0, -1);
+            }
+        </script>
 </body>
-<script>
-    function pick(val) {
-        document.getElementById("a").value += val;
-
-    }
-
-    function clr() {
-        document.getElementById("a").value = " ";
-
-    }
-
-    function solve() {
-        var x = document.getElementById("a").value;
-        var y = eval(x);
-        document.getElementById("a").value = y;
-
-    }
-
-    function deleteLast() {
-        let display = document.getElementById("display");
-        display.value = display.value.slice(0, -1);
-    }
-</script>
 
 </html>
